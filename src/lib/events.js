@@ -28,7 +28,7 @@ export const toDb = e => ({
 const PLACE = '32 avenue du chemin de Mesly, Créteil - Métro 8 Créteil Préfecture';
 const CONTACT = "Si vous souhaitez plus d'informations et connaître le tarif n'hésitez pas à nous contacter !";
 export const TEMPLATES = {
-  table: { label: 'Table d’hôte', cat: 'tables', name: 'Table d’hôte', time: '19:30', place: PLACE, max: 10,
+  table: { label: 'Table d’hôte', cat: 'tables', name: 'Table d’hôte', time: '19:30', place: PLACE, max: 8,
     desc: `Nous vous invitons à participer à nos tables d'hôtes 100% naturistes.\nDe l'apéritif au digestif tout est fait maison. Venez profiter d'un moment de convivialité en toute simplicité et bonne humeur.\n${CONTACT}` },
   cafe: { label: 'Cafés Nat', cat: 'cafes', name: '', time: '15:00', place: PLACE, max: 15,
     desc: `Buffet salé - sucré\nBoissons chaudes et froides\nService\nTout est fait maison.\n${CONTACT}` },
