@@ -164,6 +164,8 @@ dialog.sheet[open]{animation:slide .28s cubic-bezier(.2,.8,.2,1);display:flex;fl
 dialog.sheet::backdrop{background:rgba(30,20,10,.55);animation:fade .2s}
 @media (min-width:640px){dialog.sheet{margin:auto;border-radius:26px}}
 body:has(dialog[open]){overflow:hidden}
+/* Formulaire d'événement : hauteur fixe, le contenu défile à l'intérieur (le panneau ne bouge plus quand l'aperçu ou un message apparaît) */
+@media screen{dialog.sheet:has(#ev-form){height:94dvh}}
 .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 20px 8px}
 .sheet-head h2{font-size:1.5rem}
 .sheet-body{padding:8px 20px 20px;overflow:auto;display:grid;gap:16px;align-content:start;flex:1 1 auto;min-height:0}
