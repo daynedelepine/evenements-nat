@@ -32,11 +32,16 @@ export function openSheet(dlg, html) {
   if (html !== undefined) $('.sheet-slot', dlg).innerHTML = html;
   if (!dlg.open) dlg.showModal();
 }
-// Fermeture : bouton [data-close] ou clic sur le fond
+// Fermeture : bouton [data-close] ou vrai clic sur le fond (appui ET relâchement hors du panneau).
+// Sans ce contrôle, une sélection de texte commencée dans un champ et relâchée hors du panneau fermait le formulaire.
+const outside = (dlg, e) => { const r = dlg.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+let downOutside = false;
+document.addEventListener('pointerdown', e => { downOutside = e.target instanceof HTMLDialogElement && outside(e.target, e); }, true);
 document.addEventListener('click', e => {
   const close = e.target.closest('[data-close]');
   if (close) close.closest('dialog').close();
-  else if (e.target instanceof HTMLDialogElement) e.target.close();
+  else if (e.target instanceof HTMLDialogElement && downOutside && outside(e.target, e)) e.target.close();
+  downOutside = false;
 });
 
 export function initOfflineBanner() {
