@@ -24,12 +24,20 @@ export const toDb = e => ({
   ...(e.desc ? { description: e.desc } : {}),
 });
 
-// Modèles par catégorie (valeurs proposées à la création, modifiables ensuite)
+// Modèles proposés à la création (« Partir d'un modèle »), modifiables ensuite. cat = clé de CATS ; name vide = à saisir.
+const PLACE = '32 avenue du chemin de Mesly, Créteil - Métro 8 Créteil Préfecture';
+const CONTACT = "Si vous souhaitez plus d'informations et connaître le tarif n'hésitez pas à nous contacter !";
 export const TEMPLATES = {
-  cafes:  { name: 'Café Nat', time: '10:00', place: 'Chez nous, 5 place du Marché', max: 8, desc: 'Un café tranquille pour faire connaissance.' },
-  tables: { name: "Table d'hôtes", time: '19:30', place: 'La Maison Verte, 8 chemin des Vignes', max: 10, desc: 'Menu complet préparé par nos soins. Prévenez-moi de vos allergies.' },
-  aperos: { name: 'ApéroNus', time: '20:00', place: 'Le Petit Salon, 12 rue des Tilleuls', max: 12, desc: 'Soirée détendue, dans le respect et la discrétion.' },
+  table: { label: 'Table d’hôte', cat: 'tables', name: 'Table d’hôte', time: '19:30', place: PLACE, max: 10,
+    desc: `Nous vous invitons à participer à nos tables d'hôtes 100% naturistes.\nDe l'apéritif au digestif tout est fait maison. Venez profiter d'un moment de convivialité en toute simplicité et bonne humeur.\n${CONTACT}` },
+  cafe: { label: 'Cafés Nat', cat: 'cafes', name: '', time: '15:00', place: PLACE, max: 15,
+    desc: `Buffet salé - sucré\nBoissons chaudes et froides\nService\nTout est fait maison.\n${CONTACT}` },
+  massages: { label: 'Atelier Massages', cat: 'cafes', name: 'Atelier Massages', time: '15:00', place: PLACE, max: 10,
+    desc: `Venez profiter d'un moment de douceur et de relaxation 💆‍♂️. Tous niveaux bienvenus.\nTout est fait maison.\nBuffet salé - sucré\nBoissons chaudes et froides\nService\n${CONTACT}` },
+  apero: { label: 'ApéroNu', cat: 'aperos', name: 'ApéroNu', time: '18:00', place: PLACE, max: 20,
+    desc: `On garde notre super ambiance des cafés naturistes évidemment avec divers jeux et activités au programme et on poursuit avec une soirée festive !\n\nBuffet salé chaud / froid / sucré\nBoissons chaudes et froides\nService\nTout est fait maison.\n\n${CONTACT}` },
 };
+
 
 export const seats = e => {
   const left = Math.max(e.max - e.taken, 0), pct = e.max ? Math.min(100, Math.round(e.taken / e.max * 100)) : 100;

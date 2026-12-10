@@ -116,7 +116,7 @@ function openForm({ id, dupId } = {}) {
   const tpl = $('#x-tpl');
   tpl?.addEventListener('change', () => {
     const t = TEMPLATES[tpl.value]; if (!t) return;
-    $('#x-name').value = t.name; $('#x-cat').value = tpl.value; $('#x-time').value = t.time;
+    $('#x-name').value = t.name; $('#x-cat').value = t.cat; $('#x-time').value = t.time;
     $('#x-place').value = t.place; $('#x-max').value = t.max; $('#x-desc').value = t.desc;
     $('#x-desc').dispatchEvent(new Event('input')); // aperçu mis à jour tout de suite
   });

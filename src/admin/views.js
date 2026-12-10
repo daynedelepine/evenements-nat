@@ -1,7 +1,7 @@
 // Rendus HTML de l'administration (fonctions pures). Tout texte saisi passe par esc().
 import { ic } from '../lib/icons.js';
 import { esc } from '../lib/dom.js';
-import { CATS, seats, waLink } from '../lib/events.js';
+import { CATS, TEMPLATES, seats, waLink } from '../lib/events.js';
 import { startOf, isUpcoming, fmtLong, fmtTime } from '../lib/dates.js';
 import { intlPhone, spacedPhone } from '../lib/phone.js';
 
@@ -152,7 +152,7 @@ export function formSheet({ event, dupOf } = {}) {
     <div class="sheet-head"><h2 id="sheet-title">${title}</h2>
       <button class="icon-btn" type="button" data-close aria-label="Fermer">${ic('x')}</button></div>
     <form id="ev-form" novalidate style="display:contents"><div class="sheet-body">
-      ${event ? '' : `<div class="field"><label for="x-tpl">Partir d'un modèle</label><select id="x-tpl"><option value="">Aucun</option>${Object.entries(CATS).map(([k, c]) => `<option value="${k}">${c.label}</option>`).join('')}</select><p class="hint">Pré-remplit nom, lieu, horaire, places et description.</p></div>`}
+      ${event ? '' : `<div class="field"><label for="x-tpl">Partir d'un modèle</label><select id="x-tpl"><option value="">Aucun</option>${Object.entries(TEMPLATES).map(([k, t]) => `<option value="${k}">${esc(t.label)}</option>`).join('')}</select><p class="hint">Pré-remplit nom, lieu, horaire, places et description.</p></div>`}
       <div class="field"><label for="x-name">Nom</label><input id="x-name" type="text" maxlength="100" value="${esc(src.name)}" required></div>
       <div class="field"><label for="x-cat">Catégorie</label><select id="x-cat">${Object.entries(CATS).map(([k, c]) => `<option value="${k}" ${src.cat === k ? 'selected' : ''}>${c.label}</option>`).join('')}</select></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="x-date">Date</label><input id="x-date" type="date" value="${esc(src.date)}" required></div>
