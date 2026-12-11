@@ -195,7 +195,7 @@ document.addEventListener('click', async ev => {
   else if (d.guests) showGuests(d.guests);
   else if ('back' in d) showGuests(sheet.dataset.eid);
   else if ('add' in d) { sheet.dataset.eid = openGuests; openGuests = null; openAddGuest(sheet.dataset.eid); }
-  else if ('bulk' in d) { const id = openGuests; openBulk(id, false); }
+  else if ('bulk' in d) openBulk(d.bulk || openGuests, false);
   else if (d.cancelev) openBulk(d.cancelev, true);
   else if ('confirmcancel' in d) { if (await write({ [`events/${eid}/cancelled`]: true }, 'Événement marqué comme annulé.', 'Annulation impossible.')) sheet.close(); }
   else if (d.uncancel) write({ [`events/${d.uncancel}/cancelled`]: null }, 'Événement rétabli.', 'Opération impossible.');

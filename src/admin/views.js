@@ -2,7 +2,7 @@
 import { ic } from '../lib/icons.js';
 import { esc } from '../lib/dom.js';
 import { CATS, TEMPLATES, seats, waLink } from '../lib/events.js';
-import { startOf, isUpcoming, fmtLong, fmtTime } from '../lib/dates.js';
+import { startOf, isUpcoming, fmtLong, fmtTime, relDay } from '../lib/dates.js';
 import { intlPhone, spacedPhone } from '../lib/phone.js';
 
 // Inscriptions d'un événement : { ok: [...], wait: [...] }, par ordre d'inscription
@@ -33,7 +33,7 @@ export function dashboard(events, registrations) {
     }
   }
   const top = [...fans.values()].filter(f => f.n >= 2).sort((a, b) => b.n - a.n).slice(0, 5);
-  return `<div class="stats">${stat(up.length, 'Événements à venir')}${stat(taken, 'Places réservées')}${stat(cap ? Math.round(taken / cap * 100) + ' %' : '–', 'Taux de remplissage')}${stat(wait, 'En liste d’attente')}</div>
+  return `${nextCard(up[0], registrations)}<div class="stats">${stat(up.length, 'Événements à venir')}${stat(taken, 'Places réservées')}${stat(cap ? Math.round(taken / cap * 100) + ' %' : '–', 'Taux de remplissage')}${stat(wait, 'En liste d’attente')}</div>
     <div class="cards">
       <div class="panel"><h2>Remplissage par événement</h2>${up.length ? up.map(e => { const s = seats(e);
         return `<div class="bar-row"><span>${esc(e.name)} <span class="hint">${fmtLong(e)}</span></span><b>${e.taken}/${e.max}</b><div class="meter ${s.tone}"><span style="width:${s.pct}%"></span></div></div>`; }).join('') : '<p class="hint">Aucun événement à venir.</p>'}</div>
@@ -44,6 +44,21 @@ export function dashboard(events, registrations) {
     <div class="panel" style="margin-top:16px"><h2>Compteurs de places</h2>
       <p class="hint">Si un compteur ne correspond plus aux inscrits (par exemple après une erreur de réseau), « Recalculer » le remet à la somme des personnes inscrites.</p>
       <div><button class="btn sm" type="button" data-recount>${ic('repeat')}Recalculer les compteurs</button></div></div>`;
+}
+
+// Encart « Événement à venir » : l'événement actif dont le début est le plus proche
+function nextCard(e, registrations) {
+  if (!e) return `<div class="panel next-admin"><p class="hint">Aucun événement à venir.</p><div><button class="btn sm primary" type="button" data-new>${ic('plus')}Nouvel événement</button></div></div>`;
+  const c = CATS[e.cat], s = seats(e), w = waitCount(e, registrations), id = esc(e.id), rel = relDay(e);
+  return `<article class="panel next-admin ${c.cls}" aria-labelledby="next-title">
+    <div class="next-head"><span class="next-label">Événement à venir${rel ? ` · ${rel}` : ''}</span><span class="chip ${c.cls}">${ic(c.icon)}${c.label}</span></div>
+    <h2 id="next-title">${esc(e.name)}</h2>
+    <div class="meta"><span>${ic('calendar')}${fmtLong(e)} · ${fmtTime(e)}</span><span>${ic('users')}${e.taken}/${e.max} places${w ? ` · ${w} en attente` : ''}</span></div>
+    <div class="meter ${s.tone}"><span style="width:${s.pct}%"></span></div>
+    <div class="actions">
+      <button class="btn sm primary" type="button" data-guests="${id}">${ic('users')}Inscrits (${e.taken})</button>
+      <button class="btn sm" type="button" data-edit="${id}">${ic('edit')}Modifier</button>
+      <button class="btn sm" type="button" data-bulk="${id}">${ic('chat')}Message groupé</button></div></article>`;
 }
 
 /* ---------- Liste des événements ---------- */
